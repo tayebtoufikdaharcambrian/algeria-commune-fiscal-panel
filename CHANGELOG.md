@@ -1,5 +1,29 @@
 # Changelog
 
+## v1.3 — November 2026 (second revision; new files and scripts, existing files unchanged)
+
+Added for the second-round referee comments of the Journal of Regional Science. No existing data
+file or result changed.
+
+- `code/gridded_inputs.py` builds two new commune-level files from raw inputs:
+  - `data/processed/commune_nightlights_2012_2019_ldmask.csv`: VIIRS VNL v2.1 average-masked
+    radiance for 2012 (April to December composite) and 2019, summed over commune polygons with
+    one common flare mask (all Algerian sites active in 2012 or 2019), for the long difference;
+  - `data/processed/commune_worldpop_2019.csv`: WorldPop 2019 population (1 km, UN-adjusted)
+    summed over commune polygons and over 10, 25 and 50 km buffers around the commune
+    centroid, with the land area of each buffer inside Algeria.
+- `data/processed/flare_sites_dza_2012_2019.csv`: the 313 Algerian flare sites active in 2012
+  or 2019 in the World Bank GFMR flare-location release of June 2026 (coordinates and
+  activity flags), used for the common mask.
+- `code/revision2_analysis.py` computes every new number in the revised paper: the benchmark of
+  lights against population, the 2012 to 2019 long difference and its robustness checks,
+  z-statistics for the upper-tail comparison, Table 6 without the Saharan belt and above the
+  density turning point, and Table 6 with the WorldPop denominator and buffer densities.
+  Results are written to `output/revision2_results.json`.
+- Check: with the common mask, the recomputed 2019 commune totals equal the v1.1 totals
+  exactly for 99.5% of communes; the remainder lie next to flare sites added by the common mask.
+- The revised paper corresponds to tag `v1.3`.
+
 ## v1.2.1 — October 2026 (documentation only; no data or results changed)
 
 - `CHECKSUMS.sha256`: SHA-256 hashes of every file in `data/processed/`, so that the exact

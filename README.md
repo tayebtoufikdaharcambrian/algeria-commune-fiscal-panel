@@ -11,7 +11,7 @@ in particular the tax on professional activity (TAP), levied on the turnover of 
 establishment in the commune where it is located, give an annual, spatially exact record
 of formal taxable activity. This repository makes those records usable for research.
 
-**Current version: v1.2.1** (October 2026), tagged `v1.2.1`; file hashes in `CHECKSUMS.sha256`. See [CHANGELOG.md](CHANGELOG.md), which documents
+**Current version: v1.3** (November 2026), tagged `v1.3`; file hashes in `CHECKSUMS.sha256`. See [CHANGELOG.md](CHANGELOG.md), which documents
 corrections to the fiscal-to-census matching (v1.1) and to the census-to-polygon links and
 the distance-to-coast variable (v1.2).
 
@@ -28,9 +28,14 @@ algeria-commune-fiscal-panel/
 │       ├── rgph2008_communes_master_1541_geo_physical_enriched.csv  census + geography master
 │       ├── crosswalk_fiscal_to_rgph2008.csv                      join key between the two
 │       ├── commune_nightlights_2019.csv                          VIIRS 2019 lights, flares masked
+│       ├── commune_nightlights_2012_2019_ldmask.csv              2012 and 2019 lights, common mask (v1.3)
+│       ├── commune_worldpop_2019.csv                             WorldPop 2019 commune and buffer population (v1.3)
+│       ├── flare_sites_dza_2012_2019.csv                         flare sites used for the common mask (v1.3)
 │       └── geography_corrections_v1.2.csv                        log of v1.2 geographic corrections
 ├── code/
 │   ├── revision_analysis.py    spatial statistics, robustness and night-light validation
+│   ├── revision2_analysis.py   analyses added in the second revision (v1.3)
+│   ├── gridded_inputs.py       builds the v1.3 lights and WorldPop files from raw rasters
 │   ├── make_figures.py         produces the five figures of the paper
 │   ├── build_geography.py      verifies polygon links and computes centroids and coast distance
 │   ├── nightlights.py          builds commune_nightlights_2019.csv from the raw rasters
@@ -51,11 +56,12 @@ git clone https://github.com/tayebtoufikdaharcambrian/algeria-commune-fiscal-pan
 cd algeria-commune-fiscal-panel
 pip install pandas numpy scipy statsmodels matplotlib
 python code/revision_analysis.py     # all spatial statistics, printed with labels
+python code/revision2_analysis.py    # analyses added in the second revision
 python code/make_figures.py          # the five figures of the paper
 python code/analysis.py              # fiscal-autonomy descriptives and figures
 ```
 
-`code/build_geography.py` and `code/nightlights.py` additionally need `geopandas shapely
+`code/build_geography.py`, `code/nightlights.py` and `code/gridded_inputs.py` additionally need `geopandas shapely
 rasterio rasterstats openpyxl` and the raw files listed in their headers; their outputs are
 already included in `data/processed/`.
 
@@ -96,7 +102,7 @@ of economic activity.
 @dataset{dahar_algeria_commune_fiscal_panel,
   author  = {Dahar, Tayeb Toufik},
   title   = {Algeria Commune Fiscal Panel, 2010--2020},
-  version = {1.2.1},
+  version = {1.3},
   year    = {2026},
   url     = {https://github.com/tayebtoufikdaharcambrian/algeria-commune-fiscal-panel}
 }

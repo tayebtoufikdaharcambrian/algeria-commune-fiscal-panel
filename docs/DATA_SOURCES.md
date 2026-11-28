@@ -76,6 +76,18 @@
 - **Natural Earth 1:10m physical coastline** (public domain), https://www.naturalearthdata.com.
   Used for the distance from each commune centroid to the Algerian Mediterranean coastline.
 
+### 6. Data added in v1.3 (second revision)
+
+- **VIIRS Nighttime Lights v2.1, annual 2012 (April to December), average-masked** and the 2019
+  composite again, from the Earth Observation Group (same source and terms as above), for the
+  2012 to 2019 long difference. Not redistributed.
+- **World Bank GFMR, Flare Volume Estimates by Individual Flare Location, 2012–2025** (June
+  2026), https://www.worldbank.org/en/programs/gasflaringreduction/global-flaring-data. The
+  Algerian sites active in 2012 or 2019 are included in `data/processed/flare_sites_dza_2012_2019.csv`.
+- **WorldPop Global High Resolution Population Denominators, unconstrained, 1 km, UN-adjusted,
+  Algeria 2019** (`dza_ppp_2019_1km_Aggregated_UNadj.tif`), https://hub.worldpop.org,
+  doi:10.5258/SOTON/WP00671, CC BY 4.0. Modelled, not counted, population. Not redistributed.
+
 ## What the TAP measures
 
 The TAP (taxe sur l'activité professionnelle) is levied on turnover, not value added. It is

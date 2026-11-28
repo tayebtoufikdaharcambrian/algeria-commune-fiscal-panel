@@ -146,6 +146,39 @@ Built by `code/nightlights.py`. One row per commune (1,541).
 | `viirs2019_sum_radiance_flaremasked` | Sum of VIIRS VNL v2.1 2019 average-masked radiance (nW/cm²/sr; 15 arc-second grid, WGS84) over pixels whose centre falls in the commune polygon, without area weighting, after zeroing pixels within 3 km of any of the 193 Algerian 2019 VNF flare sites |
 | `vnf2019_flare_sites` | Number of 2019 VNF gas-flare sites located in the commune |
 
+## 5. `commune_nightlights_2012_2019_ldmask.csv` (added in v1.3)
+
+Built by `code/gridded_inputs.py`. One row per commune (1,541). Used only for the 2012 to 2019
+long difference; the main 2019 analyses use `commune_nightlights_2019.csv`.
+
+| Variable | Description |
+|---|---|
+| `rgph2008_commune_id` | Census master identifier |
+| `viirs2012_sum_radiance_ldmask` | Sum of VIIRS VNL v2.1 average-masked radiance, composite for April to December 2012 (vcmcfg), over pixels whose centre falls in the commune polygon, after zeroing pixels within 3 km of any site in `flare_sites_dza_2012_2019.csv` |
+| `viirs2019_sum_radiance_ldmask` | The same for the 2019 composite (vcmslcfg), with the same mask |
+| `flare_sites_2012_2019` | Number of those flare sites located in the commune |
+
+## 6. `commune_worldpop_2019.csv` (added in v1.3)
+
+Built by `code/gridded_inputs.py`. One row per commune (1,541).
+
+| Variable | Description |
+|---|---|
+| `rgph2008_commune_id` | Census master identifier |
+| `wp2019_pop` | WorldPop 2019 population (unconstrained, 30 arc-seconds, UN-adjusted) summed over pixels whose centre falls in the commune polygon |
+| `wp2019_pop_buffer{10,25,50}km` | WorldPop 2019 population inside a circle of 10, 25 or 50 km around the commune centroid (circle built in the Albers equal-area projection) |
+| `land_area_buffer{10,25,50}km` | Area in km² of that circle inside Algeria (union of commune polygons) |
+
+## 7. `flare_sites_dza_2012_2019.csv` (added in v1.3)
+
+The 313 Algerian flare sites with positive estimated flaring volume in 2012 or 2019 in the World
+Bank GFMR dataset "Flare Volume Estimates by Individual Flare Location, 2012–2025" (June 2026).
+
+| Variable | Description |
+|---|---|
+| `Latitude`, `Longitude` | Site coordinates (WGS84, 4 decimals) |
+| `active_2012`, `active_2019` | 1 if the site has positive estimated flaring volume in that year |
+
 ## Known data issues
 
 - Commune 05-0061 (Larbaa, Batna) has no 2008 population in the census master and is
